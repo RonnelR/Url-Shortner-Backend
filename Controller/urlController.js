@@ -7,7 +7,7 @@ export const getOriginalUrlController = async (req,res)=>{
     try {
 
         //base url
-        const baseUrl = "http://localhost:3000/url"
+        const baseUrl = process.env.BASE_URL;
 
 
  const {originalUrl} =req.body
@@ -65,12 +65,12 @@ export const redirectingUrlController = async (req,res)=>{
 
 
         if(redirectingUrl){
-          return  res.redirect(redirectingUrl?.originalUrl)
+          return res.redirect(redirectingUrl?.originalUrl)
         }else{
             res.status(400).send({
             success:false,
             message:"Something went wrong!"
-        })
+        }) 
         }
 
 

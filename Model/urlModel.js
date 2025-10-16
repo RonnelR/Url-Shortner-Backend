@@ -10,6 +10,6 @@ import mongoose from "mongoose";
                 required:true,
                 unique:true
             }
-        },{timstamps:true})
+        },{timestamps:true})
         
 export default mongoose.model("urls",urlSchema)
